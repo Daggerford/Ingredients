@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beast Feast Ingredients</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Inter:wght@400;500;600&family=DM+Mono:wght@500&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20,300,0,0&display=block">
+<style>
+[hidden]{display:none!important}
+img{max-width:100%}
+:root {
+  --bg: #13161a; --surf-2: #222b36; --surf-3: #2a3544;
+  --bdr: rgba(255,255,255,.06); --bdr-med: rgba(255,255,255,.12);
+  --fg: #ccd4de; --fg-2: #7c8ea2; --fg-3: #4a5a6a;
+  --fear: #b8503a; --fear-bg: rgba(184,80,58,.10); --fear-bdr: rgba(184,80,58,.22); --fear-text: #e08070;
+  --ok-bg: rgba(58,132,100,.10); --ok-bdr: rgba(58,132,100,.22); --ok-text: #68c49a;
+  --gold-text: #caa860; --gold-bg: rgba(168,140,74,.10); --gold-bdr: rgba(168,140,74,.22);
+  --legend-text: #b898e8; --legend-bg: rgba(136,96,200,.10); --legend-bdr: rgba(136,96,200,.22);
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #eff1f5; --surf-2: #f4f6f9; --surf-3: #e8ecf1;
+    --bdr: rgba(0,0,0,.07); --bdr-med: rgba(0,0,0,.13);
+    --fg: #1c2633; --fg-2: #4e6078; --fg-3: #8a9bac;
+    --fear: #a0341e; --fear-bg: rgba(160,52,30,.07); --fear-bdr: rgba(160,52,30,.18); --fear-text: #963020;
+    --ok-bg: rgba(30,100,72,.07); --ok-bdr: rgba(30,100,72,.18); --ok-text: #1a5c40;
+    --gold-text: #7a5c1c; --gold-bg: rgba(122,92,28,.07); --gold-bdr: rgba(122,92,28,.18);
+    --legend-text: #5838a0; --legend-bg: rgba(96,64,168,.07); --legend-bdr: rgba(96,64,168,.18);
+    color-scheme: light;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #13161a; --surf-2: #222b36; --surf-3: #2a3544;
+  --bdr: rgba(255,255,255,.06); --bdr-med: rgba(255,255,255,.12);
+  --fg: #ccd4de; --fg-2: #7c8ea2; --fg-3: #4a5a6a;
+  --fear: #b8503a; --fear-bg: rgba(184,80,58,.10); --fear-bdr: rgba(184,80,58,.22); --fear-text: #e08070;
+  --ok-bg: rgba(58,132,100,.10); --ok-bdr: rgba(58,132,100,.22); --ok-text: #68c49a;
+  --gold-text: #caa860; --gold-bg: rgba(168,140,74,.10); --gold-bdr: rgba(168,140,74,.22);
+  --legend-text: #b898e8; --legend-bg: rgba(136,96,200,.10); --legend-bdr: rgba(136,96,200,.22);
+  color-scheme: dark;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Inter',system-ui,-apple-system,sans-serif;font-size:14px;background:var(--bg);color:var(--fg);min-height:100vh;padding:1.25rem 1rem 3rem;}
+.wrap{max-width:900px;margin:0 auto;}
+.page-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1.1rem;}
+.page-head-titles{display:flex;align-items:baseline;gap:1rem;flex-wrap:wrap;}
+.page-title{font-family:'Cinzel',Georgia,serif;font-size:20px;font-weight:600;letter-spacing:.03em;}
+.page-sub{font-size:12px;color:var(--fg-3);}
+
+.filter-wrap{position:relative;margin-bottom:1.75rem;}
+.filter-wrap .mso{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:18px;color:var(--fg-3);pointer-events:none;}
+.filter-input{width:100%;background:var(--surf-2);border:1px solid var(--bdr-med);border-radius:8px;padding:.65rem .875rem .65rem 2.4rem;color:var(--fg);font-family:'Inter',sans-serif;font-size:13.5px;}
+.filter-input::placeholder{color:var(--fg-3);}
+.filter-input:focus{outline:none;border-color:var(--gold-bdr);}
+.empty-note{font-size:12.5px;color:var(--fg-3);padding:1.5rem 0;text-align:center;display:none;}
+
+.region{margin-bottom:2rem;}
+.region-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:3px;}
+.region-head .mso{font-size:17px;color:var(--gold-text);}
+.region-name{font-family:'Cinzel',Georgia,serif;font-size:16px;font-weight:600;letter-spacing:.02em;}
+.region-tier{font-family:'DM Mono',monospace;font-size:9.5px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-text);background:var(--gold-bg);border:1px solid var(--gold-bdr);border-radius:4px;padding:2px 6px;}
+.region-sub{font-size:12px;color:var(--fg-2);line-height:1.5;margin:4px 0 .9rem 26px;}
+.region-legend .region-head .mso{color:var(--legend-text);}
+.region-legend .region-tier{color:var(--legend-text);background:var(--legend-bg);border-color:var(--legend-bdr);}
+
+.ing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;}
+.ing-card{background:var(--surf-2);border:1px solid var(--bdr-med);border-radius:8px;padding:.9rem 1rem;}
+.ing-card.ing-legend{border-color:var(--legend-bdr);}
+.ing-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:7px;}
+.ing-name{font-size:13.5px;font-weight:600;color:var(--fg);margin-bottom:4px;}
+.ing-tags{display:flex;gap:5px;flex-wrap:wrap;}
+.tag{font-size:9px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:2px 6px;border-radius:3px;display:inline-flex;align-items:center;gap:3px;}
+.tag .mso{font-size:11px;}
+.tag-beast{background:var(--fear-bg);color:var(--fear-text);border:1px solid var(--fear-bdr);}
+.tag-bloom{background:var(--ok-bg);color:var(--ok-text);border:1px solid var(--ok-bdr);}
+.tag-exclusive{background:var(--gold-bg);color:var(--gold-text);border:1px solid var(--gold-bdr);}
+.tag-legendary{background:var(--legend-bg);color:var(--legend-text);border:1px solid var(--legend-bdr);}
+
+.tag-tier{background:var(--surf-3);color:var(--fg-2);border:1px solid var(--bdr-med);}
+
+.net-badge{font-family:'DM Mono',monospace;font-size:12px;font-weight:500;padding:3px 8px;border-radius:5px;white-space:nowrap;flex-shrink:0;}
+.net-pos{background:var(--ok-bg);color:var(--ok-text);border:1px solid var(--ok-bdr);}
+.net-zero{background:var(--surf-3);color:var(--fg-2);border:1px solid var(--bdr-med);}
+.net-neg{background:var(--fear-bg);color:var(--fear-text);border:1px solid var(--fear-bdr);}
+.net-legend{background:var(--legend-bg);color:var(--legend-text);border:1px solid var(--legend-bdr);}
+.ing-source{font-size:11px;color:var(--fg-3);margin-bottom:8px;}
+.ing-effects{font-size:12px;line-height:1.6;margin-bottom:8px;}
+.ing-effects .boon{color:var(--ok-text);}
+.ing-effects .bane{color:var(--fear-text);}
+.ing-effects .legend{color:var(--legend-text);}
+.ing-effects .none{color:var(--fg-3);}
+.ing-effects strong{font-weight:500;}
+.ing-desc{font-size:12px;color:var(--fg-2);line-height:1.55;border-top:1px solid var(--bdr);padding-top:8px;}
+.mso{font-family:'Material Symbols Outlined';font-weight:normal;font-style:normal;line-height:1;}
+@media (max-width:420px){ body{padding:1rem .75rem 2.5rem;} }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="page-head">
+    <div class="page-head-titles">
+      <div class="page-title">Beast Feast Ingredients</div>
+      <div class="page-sub">Net = effect on cooking Difficulty</div>
+    </div>
+  </div>
+
+  <div class="filter-wrap">
+    <span class="mso">search</span>
+    <input class="filter-input" id="filter" type="text" placeholder="Search by name, source, or region…">
+  </div>
+  <div class="empty-note" id="empty-note">No ingredients match that search.</div>
+
+  <section class="region" data-search="gumbo gulch elmore elless">
+    <div class="region-head">
+      <span class="mso">terrain</span>
+      <span class="region-name">Gumbo Gulch</span>
+      <span class="region-tier">Tier 1</span>
+    </div>
+    <div class="region-sub">An arid canyon separating Elmore from Elless: sheer cliff faces, a dry wind, and a river cutting through its center.</div>
+
+    <div class="ing-grid">
+      <div class="ing-card" data-search="gulch wolf meat beast gumbo gulch sharpened focus instinct">
+        <div class="ing-top">
+          <div>
+            <div class="ing-name">Gulch Wolf Meat</div>
+            <div class="ing-tags">
+              <span class="tag tag-beast"><span class="mso">pets</span>Beast</span>
+              <span class="tag tag-tier">Minor</span>
+            </div>
+          </div>
+          <span class="net-badge net-pos">+1</span>
+        </div>
+        <div class="ing-source">Gulch Wolf (Skulk)</div>
+        <div class="ing-effects">
+          <div class="boon"><strong>Boon</strong> - Sharpened Focus I: Advantage on Instinct rolls.</div>
+          <div class="none"><strong>Bane</strong> - None.</div>
+        </div>
+        <div class="ing-desc">Lean, gamey, faintly metallic. Sharpens a hunter's sense for whatever's stalking you in the canyon dark.</div>
+      </div>
+
+      <div class="ing-card" data-search="harpy wing beast harpy gumbo gulch steady nerves evasion clouded mind instinct">
+        <div class="ing-top">
+          <div>
+            <div class="ing-name">Harpy Wing</div>
+            <div class="ing-tags">
+              <span class="tag tag-beast"><span class="mso">pets</span>Beast</span>
+              <span class="tag tag-tier">Minor</span>
+            </div>
+          </div>
+          <span class="net-badge net-zero">0</span>
+        </div>
+        <div class="ing-source">Harpy</div>
+        <div class="ing-effects">
+          <div class="boon"><strong>Boon</strong> - Steady Nerves I: +1 Evasion.</div>
+          <div class="bane"><strong>Bane</strong> - Clouded Mind I: Disadvantage on Instinct rolls.</div>
+        </div>
+        <div class="ing-desc">Paper-light, and it still seems to catch the wind on its own. Cooked right, it steadies your footing; cooked wrong, that shriek never quite leaves your skull.</div>
+      </div>
+
+      <div class="ing-card" data-search="harpy egg beast harpy nest gumbo gulch honed instincts strength protein">
+        <div class="ing-top">
+          <div>
+            <div class="ing-name">Harpy Egg</div>
+            <div class="ing-tags">
+              <span class="tag tag-beast"><span class="mso">pets</span>Beast</span>
+              <span class="tag tag-tier">Minor</span>
+            </div>
+          </div>
+          <span class="net-badge net-pos">+1</span>
+        </div>
+        <div class="ing-source">Harpy (nest)</div>
+        <div class="ing-effects">
+          <div class="boon"><strong>Boon</strong> - Honed Instincts I: +3 to Strength rolls.</div>
+          <div class="none"><strong>Bane</strong> - None.</div>
+        </div>
+        <div class="ing-desc">A speckled egg lifted from a nest on the tallest cliff faces, still warm from the sun-baked ledge. Rich, creamy, and packed with protein; one yolk is a morning's worth of strength, if you can get to it past its mother.</div>
+      </div>
+
+      <div class="ing-card" data-search="gumbo cactus bloom gumbo gulch thick hide armor">
+        <div class="ing-top">
+          <div>
+            <div class="ing-name">Gumbo Cactus</div>
+            <div class="ing-tags">
+              <span class="tag tag-bloom"><span class="mso">local_florist</span>Bloom</span>
+              <span class="tag tag-tier">Minor</span>
+            </div>
+          </div>
+          <span class="net-badge net-pos">+1</span>
+        </div>
+        <div class="ing-source">Gumbo Gulch (region)</div>
+        <div class="ing-effects">
+          <div class="boon"><strong>Boon</strong> - Thick Hide I: +1 Armor Slot.</div>
+          <div class="none"><strong>Bane</strong> - None.</div>
+        </div>
+        <div class="ing-desc">Tough, spiny flesh that's mostly water and grit. Eating it feels like growing a second skin.</div>
+      </div>
+
+      <div class="ing-card" data-search="cliff lily bloom gumbo gulch bold heart hope queasy">
+        <div class="ing-top">
+          <div>
+            <div class="ing-name">Cliff Lily</div>
+            <div class="ing-tags">
+              <span class="tag tag-bloom"><span class="mso">local_florist</span>Bloom</span>
+              <span class="tag tag-tier">Minor</span>
+            </div>
+          </div>
+          <span class="net-badge net-zero">0</span>
+        </div>
+        <div class="ing-source">Gumbo Gulch (region)</div>
+        <div class="ing-effects">
+          <div class="boon"><strong>Boon</strong> - Bold Heart I: Gain 1 Hope (instant).</div>
+          <div class="bane"><strong>Bane</strong> - Queasy I: Mark 1 HP (instant).</div>
+        </div>
+        <div class="ing-desc">A pale bloom that only grows where nothing should be able to reach. Gorgeous, faintly bitter, and a little bit poisonous.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="region" data-search="elless town barry bodega frog fondue">
+    <div class="region-head">
+      <span class="mso">cottage</span>
+      <span class="region-name">Elless</span>
+      <span class="region-tier">Town</span>
+    </div>
+    <div class="region-sub">The first outpost past Gumbo Gulch. Home to a branch of Barry's Bodega; its one town-exclusive ingredient is listed below.</div>
+
+    <div class="ing-grid">
+      <div class="ing-card" data-search="frog fondue exclusive ribbit cooking chocolate elless clear mind stress">
+        <div class="ing-top">
+          <div>
+            <div class="ing-name">Frog Fondue</div>
+            <div class="ing-tags">
+              <span class="tag tag-exclusive"><span class="mso">storefront</span>Exclusive</span>
+              <span class="tag tag-tier">Minor</span>
+            </div>
+          </div>
+          <span class="net-badge net-pos">+1</span>
+        </div>
+        <div class="ing-source">Barry's Bodega - Elless (town exclusive)</div>
+        <div class="ing-effects">
+          <div class="boon"><strong>Boon</strong> - Clear Mind I: Clear 1 Stress (instant).</div>
+          <div class="none"><strong>Bane</strong> - None (town exclusives never carry one).</div>
+        </div>
+        <div class="ing-desc">Ribbit cooking chocolate: a thick, slow-melted fondue stirred for hours in Elless's kitchens. Dip anything in it and the day's tension seems to melt right along with it.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="region" data-search="canope canopy canopé plover cave cyclops">
+    <div class="region-head">
+      <span class="mso">forest</span>
+      <span class="region-name">The Canopé Canopy</span>
+      <span class="region-tier">Tier 1</span>
+    </div>
+    <div class="region-sub">A stretch of woodland between Elless and Plover Cave. The dense canopy shelters travelers from the sun, and, by local rumor, something far hungrier than it should be.</div>
+
+    <div class="ing-grid">
+      <div class="ing-card" data-search="faerie flower bloom canope canopy lucky stomach jinxed reroll">
+        <div class="ing-top">
+          <div>
+            <div class="ing-name">Faerie Flower</div>
+            <div class="ing-tags">
+              <span class="tag tag-bloom"><span class="mso">local_florist</span>Bloom</span>
+              <span class="tag tag-tier">Minor</span>
+            </div>
+          </div>
+          <span class="net-badge net-zero">0</span>
+        </div>
+        <div class="ing-source">The Canopé Canopy (region)</div>
+        <div class="ing-effects">
+          <div class="boon"><strong>Boon</strong> - Lucky Stomach I: Reroll one of your own failed action rolls.</div>
+          <div class="bane"><strong>Bane</strong> - Jinxed I: GM may force a reroll on a successful action, taking the worse result.</div>
+        </div>
+        <div class="ing-desc">A flower that glimmers faintly even in full shade, and seems to shift position when you're not looking directly at it. Eating it feels like being handed good luck, or having it loaned to you, with interest due later.</div>
+      </div>
+
+      <div class="ing-card" data-search="bramble berry bloom canope canopy honed instincts agility">
+        <div class="ing-top">
+          <div>
+            <div class="ing-name">Bramble Berry</div>
+            <div class="ing-tags">
+              <span class="tag tag-bloom"><span class="mso">local_florist</span>Bloom</span>
+              <span class="tag tag-tier">Minor</span>
+            </div>
+          </div>
+          <span class="net-badge net-pos">+1</span>
+        </div>
+        <div class="ing-source">The Canopé Canopy (region)</div>
+        <div class="ing-effects">
+          <div class="boon"><strong>Boon</strong> - Honed Instincts I: +3 to Agility rolls.</div>
+          <div class="none"><strong>Bane</strong> - None.</div>
+        </div>
+        <div class="ing-desc">Small, tart, and guarded by an absurd number of thorns for something this sweet. Whoever picks it clean without a scratch earns every bit of the steadiness it grants.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="region" data-search="plover cave entrance town barry bodega mine pine">
+    <div class="region-head">
+      <span class="mso">cottage</span>
+      <span class="region-name">Plover Cave Entrance</span>
+      <span class="region-tier">Town</span>
+    </div>
+    <div class="region-sub">The threshold town built right up against the Plover Caves' mouth: the last warm meal and the last friendly face before the dark.</div>
+
+    <div class="ing-grid">
+      <div class="ing-card" data-search="mine pine exclusive steady nerves evasion plover cave entrance">
+        <div class="ing-top">
+          <div>
+            <div class="ing-name">Mine Pine</div>
+            <div class="ing-tags">
+              <span class="tag tag-exclusive"><span class="mso">storefront</span>Exclusive</span>
+              <span class="tag tag-tier">Minor</span>
+            </div>
+          </div>
+          <span class="net-badge net-pos">+1</span>
+        </div>
+        <div class="ing-source">Barry's Bodega - Plover Cave Entrance (town exclusive)</div>
+        <div class="ing-effects">
+          <div class="boon"><strong>Boon</strong> - Steady Nerves I: +1 Evasion.</div>
+          <div class="none"><strong>Bane</strong> - None (town exclusives never carry one).</div>
+        </div>
+        <div class="ing-desc">A scrubby, resin-heavy pine rooted into the cracked rock right at the cave mouth, its roots threaded through half-rotted old support beams. Chewing the sap-sweet needles steadies your feet before you head under the mountain.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="region" data-search="plover caves grub crawler beast darkwing bat matriarch">
+    <div class="region-head">
+      <span class="mso">terrain</span>
+      <span class="region-name">Plover Caves</span>
+      <span class="region-tier">Tier 2</span>
+    </div>
+    <div class="region-sub">The cave network itself: cramped, lightless, and crawling with things that were never meant to be found. No Bloom ingredients grow down here; everything comes from what's hunted.</div>
+
+    <div class="ing-grid">
+      <div class="ing-card" data-search="grub tallow beast grub plover caves mending hp healing">
+        <div class="ing-top">
+          <div>
+            <div class="ing-name">Grub Tallow</div>
+            <div class="ing-tags">
+              <span class="tag tag-beast"><span class="mso">pets</span>Beast</span>
+              <span class="tag tag-tier">Minor</span>
+            </div>
+          </div>
+          <span class="net-badge net-pos">+1</span>
+        </div>
+        <div class="ing-source">Grub</div>
+        <div class="ing-effects">
+          <div class="boon"><strong>Boon</strong> - Mending I: Clear 1 HP (instant).</div>
+          <div class="none"><strong>Bane</strong> - None.</div>
+        </div>
+        <div class="ing-desc">Rendered down from the thick white fat packed under a cave grub's segmented skin. Greasy, pungent, and shockingly effective at knitting a wound shut.</div>
+      </div>
+
+      <div class="ing-card" data-search="crawler beast carapace plover caves thick hide armor">
+        <div class="ing-top">
+          <div>
+            <div class="ing-name">Crawler Beast Carapace</div>
+            <div class="ing-tags">
+              <span class="tag tag-beast"><span class="mso">pets</span>Beast</span>
+              <span class="tag tag-tier">Minor</span>
+            </div>
+          </div>
+          <span class="net-badge net-pos">+1</span>
+        </div>
+        <div class="ing-source">Crawler Beast</div>
+        <div class="ing-effects">
+          <div class="boon"><strong>Boon</strong> - Thick Hide I: +1 Armor Slot.</div>
+          <div class="none"><strong>Bane</strong> - None.</div>
+        </div>
+        <div class="ing-desc">Chipped from the overlapping plates along a crawler beast's back, still faintly warm from its last molt. Ground fine enough to eat, it toughens your own hide to match.</div>
+      </div>
+
+      <div class="ing-card" data-search="darkwing bat wing plover caves sharpened focus advantage agility exposed evasion">
+        <div class="ing-top">
+          <div>
+            <div class="ing-name">Darkwing Bat Wing</div>
+            <div class="ing-tags">
+              <span class="tag tag-beast"><span class="mso">pets</span>Beast</span>
+              <span class="tag tag-tier">Minor</span>
+            </div>
+          </div>
+          <span class="net-badge net-zero">0</span>
+        </div>
+        <div class="ing-source">Darkwing Bat</div>
+        <div class="ing-effects">
+          <div class="boon"><strong>Boon</strong> - Sharpened Focus I: Advantage on Agility rolls.</div>
+          <div class="bane"><strong>Bane</strong> - Exposed I: −1 Evasion.</div>
+        </div>
+        <div class="ing-desc">Thin as parchment and threaded with fine bone, still humming faintly with the bat's last echo-shriek. It sharpens your senses to a knife's edge, assuming the ringing in your ears ever actually stops.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="region" data-search="brilliance town barry bodega candy crystal">
+    <div class="region-head">
+      <span class="mso">cottage</span>
+      <span class="region-name">Brilliance</span>
+      <span class="region-tier">Town</span>
+    </div>
+    <div class="region-sub">A town that lives up to its name. Home to a branch of Barry's Bodega; its one town-exclusive ingredient is listed below.</div>
+
+    <div class="ing-grid">
+      <div class="ing-card" data-search="candy crystal exclusive bold heart hope brilliance">
+        <div class="ing-top">
+          <div>
+            <div class="ing-name">Candy Crystal</div>
+            <div class="ing-tags">
+              <span class="tag tag-exclusive"><span class="mso">storefront</span>Exclusive</span>
+              <span class="tag tag-tier">Minor</span>
+            </div>
+          </div>
+          <span class="net-badge net-pos">+1</span>
+        </div>
+        <div class="ing-source">Barry's Bodega - Brilliance (town exclusive)</div>
+        <div class="ing-effects">
+          <div class="boon"><strong>Boon</strong> - Bold Heart I: Gain 1 Hope (instant).</div>
+          <div class="none"><strong>Bane</strong> - None (town exclusives never carry one).</div>
+        </div>
+        <div class="ing-desc">A shard of pure, crystallized sweetness mined from Brilliance's glittering veins, sparkling like it's lit from within. One taste and you understand exactly how the town got its name.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="region" data-search="barry's discount bin bane only difficulty reduction tainted bruised root spoiled marrow rancid husk">
+    <div class="region-head">
+      <span class="mso">sell</span>
+      <span class="region-name">Barry's Discount Bin</span>
+      <span class="region-tier">Every Town</span>
+    </div>
+    <div class="region-sub">Stock no one actually wants to eat, but every Barry's Bodega carries it anyway: bane-only ingredients, sold dirt cheap, for parties who'd rather buy a dish's Difficulty down than chase a boon.</div>
+
+    <div class="ing-grid">
+      <div class="ing-card" data-search="bruised root bane only brittle armor barry discount">
+        <div class="ing-top">
+          <div>
+            <div class="ing-name">Bruised Root</div>
+            <div class="ing-tags">
+              <span class="tag tag-bloom"><span class="mso">local_florist</span>Bloom</span>
+              <span class="tag tag-tier">Bane I</span>
+            </div>
+          </div>
+          <span class="net-badge net-neg">−1</span>
+        </div>
+        <div class="ing-source">Barry's Bodega - every town</div>
+        <div class="ing-effects">
+          <div class="none"><strong>Boon</strong> - None.</div>
+          <div class="bane"><strong>Bane</strong> - Brittle I: −1 Armor Slot.</div>
+        </div>
+        <div class="ing-desc">A root vegetable nobody bothered to trim the bruises off of. Bland, a little mealy, and sold at a steep discount for exactly that reason; Barry just can't seem to move it otherwise.</div>
+      </div>
+
+      <div class="ing-card" data-search="spoiled marrow bane only fading resolve hope barry discount">
+        <div class="ing-top">
+          <div>
+            <div class="ing-name">Spoiled Marrow</div>
+            <div class="ing-tags">
+              <span class="tag tag-beast"><span class="mso">pets</span>Beast</span>
+              <span class="tag tag-tier">Bane II</span>
+            </div>
+          </div>
+          <span class="net-badge net-neg">−2</span>
+        </div>
+        <div class="ing-source">Barry's Bodega - every town</div>
+        <div class="ing-effects">
+          <div class="none"><strong>Boon</strong> - None.</div>
+          <div class="bane"><strong>Bane</strong> - Fading Resolve II: −2 Hope (min 0).</div>
+        </div>
+        <div class="ing-desc">Marrow gone a shade past fresh, sold at a price that reflects it. Edible, technically. Barry insists it's "rustic."</div>
+      </div>
+
+      <div class="ing-card" data-search="rancid husk bane only exposed evasion barry discount">
+        <div class="ing-top">
+          <div>
+            <div class="ing-name">Rancid Husk</div>
+            <div class="ing-tags">
+              <span class="tag tag-beast"><span class="mso">pets</span>Beast</span>
+              <span class="tag tag-tier">Bane III</span>
+            </div>
+          </div>
+          <span class="net-badge net-neg">−3</span>
+        </div>
+        <div class="ing-source">Barry's Bodega - every town</div>
+        <div class="ing-effects">
+          <div class="none"><strong>Boon</strong> - None.</div>
+          <div class="bane"><strong>Bane</strong> - Exposed III: −3 Evasion.</div>
+        </div>
+        <div class="ing-desc">A dried-out husk that's been sitting in Barry's back room longer than anyone can remember. It does precisely one thing well: it's cheap, and it's just bad enough to take the edge off a dish that's otherwise too fussy to cook.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="region region-legend" data-search="legendary boss drops cave cyclops eye cyclops's vigil">
+    <div class="region-head">
+      <span class="mso">workspace_premium</span>
+      <span class="region-name">Legendary Drops</span>
+      <span class="region-tier">Legendary</span>
+    </div>
+    <div class="region-sub">One-of-a-kind ingredients dropped by unique boss adversaries. Always identified the instant they're obtained; no Knowledge check needed. Each skips the Difficulty formula entirely (zero cost, pure upside) and is cooked alone.</div>
+
+    <div class="ing-grid">
+      <div class="ing-card ing-legend" data-search="cave cyclops eye legendary cyclops's vigil ranged advantage stealth">
+        <div class="ing-top">
+          <div>
+            <div class="ing-name">Cave Cyclops Eye</div>
+            <div class="ing-tags">
+              <span class="tag tag-legendary"><span class="mso">workspace_premium</span>Legendary</span>
+            </div>
+          </div>
+          <span class="net-badge net-legend">No Cost</span>
+        </div>
+        <div class="ing-source">The Cave Cyclops (boss)</div>
+        <div class="ing-effects">
+          <div class="legend"><strong>Effect - Cyclops's Vigil:</strong> Until your next Long Rest, ranged attacks ignore range penalties for one additional band (Close acts as Far, Far acts as Very Far, etc.), and you have Advantage on any roll to notice or locate a hidden, Stealthy, or disguised creature.</div>
+        </div>
+        <div class="ing-desc">A single, unblinking eye the size of a dinner plate, pulled still-warm from the cave cyclops's skull. There's no mistaking what it is or what it's capable of; the moment it's in hand, you already know.</div>
+      </div>
+
+      <div class="ing-card ing-legend" data-search="darkwing bat matriarch screech sac legendary matriarch's call swarm rally advantage">
+        <div class="ing-top">
+          <div>
+            <div class="ing-name">Matriarch's Screech-Sac</div>
+            <div class="ing-tags">
+              <span class="tag tag-legendary"><span class="mso">workspace_premium</span>Legendary</span>
+            </div>
+          </div>
+          <span class="net-badge net-legend">No Cost</span>
+        </div>
+        <div class="ing-source">The Darkwing Bat Matriarch (boss)</div>
+        <div class="ing-effects">
+          <div class="legend"><strong>Effect - Matriarch's Call:</strong> Once before your next Long Rest, loose her screech as a free action; every ally within Far range may immediately move to your side with no roll required, and the first attack roll any of them makes this scene gains Advantage.</div>
+        </div>
+        <div class="ing-desc">A leathery pouch at the base of her throat, still thrumming faintly with the pitch that once called an entire colony to her will. Whoever holds it finds they can borrow a little of that command for themselves.</div>
+      </div>
+
+    </div>
+  </section>
+</div>
+
+<script>
+(function(){
+  var input = document.getElementById('filter');
+  var regions = Array.prototype.slice.call(document.querySelectorAll('.region'));
+  var emptyNote = document.getElementById('empty-note');
+
+  function runFilter(){
+    var q = input.value.trim().toLowerCase();
+    var anyVisible = false;
+    regions.forEach(function(region){
+      var cards = Array.prototype.slice.call(region.querySelectorAll('.ing-card'));
+      var regionMatch = (region.dataset.search || '').indexOf(q) !== -1;
+      var regionHasVisibleCard = false;
+      cards.forEach(function(card){
+        var match = q === '' || regionMatch || (card.dataset.search || '').indexOf(q) !== -1;
+        card.hidden = !match;
+        if (match) regionHasVisibleCard = true;
+      });
+      region.hidden = !regionHasVisibleCard;
+      if (regionHasVisibleCard) anyVisible = true;
+    });
+    emptyNote.style.display = anyVisible ? 'none' : 'block';
+  }
+
+  input.addEventListener('input', runFilter);
+  runFilter();
+})();
+</script>
+
+</body>
+</html>
